@@ -1,5 +1,6 @@
 <script>
 import {join} from "path";
+import {PLUGINS_FS} from "../../util/native_module.js";
 
 export default {
     props: {
@@ -115,8 +116,8 @@ export default {
             let extraAnimationFile = this.ysmJson?.["files"]["player"]["animation"]["extra"];
             if (extraAnimationFile) {
                 let filePath = join(this.packDirectory, extraAnimationFile);
-                if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-                    let content = fs.readFileSync(filePath, "utf8");
+                if (PLUGINS_FS.existsSync(filePath) && PLUGINS_FS.statSync(filePath).isFile()) {
+                    let content = PLUGINS_FS.readFileSync(filePath, "utf8");
                     let animations = autoParseJSON(content)["animations"] ?? {};
                     Object.keys(animations).forEach(name => keys.add(name));
                 }

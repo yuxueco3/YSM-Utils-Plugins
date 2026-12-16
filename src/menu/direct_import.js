@@ -7,7 +7,7 @@ export let directImportMenuAction = new Action("ysm_utils.direct_import", {
     name: "menu.ysm_utils.direct_import.name",
     icon: "fa-file-import",
     click: function () {
-        PLUGINS_DIALOG.showOpenDialog(currentwindow, {
+        PLUGINS_DIALOG.showOpenDialog({
             title: tl("menu.ysm_utils.direct_import.name"),
             properties: ["openDirectory"]
         }).then(result => {

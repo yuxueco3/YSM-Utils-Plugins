@@ -141,7 +141,7 @@ export var createDefaultModel = new Action("ysm_utils.create_default_model", {
     name: tl("menu.ysm_utils.create_default_model"),
     icon: "fa-file-alt",
     click: async function () {
-        let result = await PLUGINS_DIALOG.showOpenDialog(currentwindow, {
+        let result = await PLUGINS_DIALOG.showOpenDialog({
             title: tl("menu.ysm_utils.create_default_model.select_output_directory"),
             properties: ["openDirectory"]
         });

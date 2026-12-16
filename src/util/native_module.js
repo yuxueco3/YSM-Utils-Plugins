@@ -4,6 +4,9 @@ import {dirname as _dirname} from "path";
 export const PLUGINS_FS = Blockbench.isNewerThan("4.99") ? requireNativeModule("fs") : fs;
 export const PLUGINS_SHELL = Blockbench.isNewerThan("4.99") ? requireNativeModule("shell") : electron.shell;
 export const PLUGINS_DIALOG = Blockbench.isNewerThan("4.99") ? requireNativeModule("dialog") : electron.dialog;
+export const IS_WINDOWS = Blockbench.isNewerThan("4.99")
+    ? SystemInfo.platform === "win32"
+    : process.platform === "win32";
 
 /**
  * Create folders recursively

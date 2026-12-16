@@ -5,6 +5,7 @@ import {editExtraAnimationClassifyDialog} from "../../import/edit_extra_animatio
 import {editExtraAnimationButtonsDialog} from "../../import/edit_extra_animation_buttons.js";
 import {changeCurrentFile, changeCurrentFileWithFilters, removeCurrentFile} from "../../import/file_handler.js";
 import {SUPPORTED_IMAGE_NAMES, SUPPORTED_IMAGE_TYPES} from "../../util/image_handle.js";
+import {PLUGINS_FS} from "../../util/native_module.js";
 
 export default {
     props: {
@@ -107,8 +108,8 @@ export default {
             let allAnimationList = this.ysmJson?.["files"]["player"]["animation"] ?? {};
             for (let key in allAnimationList) {
                 let filePath = join(this.packDirectory, allAnimationList[key]);
-                if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-                    let content = fs.readFileSync(join(this.packDirectory, allAnimationList[key]), "utf8");
+                if (PLUGINS_FS.existsSync(filePath) && PLUGINS_FS.statSync(filePath).isFile()) {
+                    let content = PLUGINS_FS.readFileSync(join(this.packDirectory, allAnimationList[key]), "utf8");
                     let animations = autoParseJSON(content)["animations"] ?? {};
                     Object.keys(animations).forEach(name => keys.add(name));
                 }

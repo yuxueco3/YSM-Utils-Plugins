@@ -2,6 +2,7 @@
 import {join} from "path";
 import {arePathsEqual} from "../../util/path_util.js";
 import {SUPPORTED_IMAGE_NAMES, SUPPORTED_IMAGE_TYPES} from "../../util/image_handle.js";
+import {PLUGINS_DIALOG, PLUGINS_FS, PLUGINS_SHELL} from "../../util/native_module.js";
 
 export default {
     props: {
@@ -73,8 +74,8 @@ export default {
                     // 查看头像是否存在，移动到回收站
                     if (deleteAuthors[0]["avatar"]) {
                         let avatarPath = join(this.packDirectory, deleteAuthors[0]["avatar"]);
-                        if (fs.existsSync(avatarPath)) {
-                            electron.shell.trashItem(avatarPath);
+                        if (PLUGINS_FS.existsSync(avatarPath)) {
+                            PLUGINS_SHELL.trashItem(avatarPath);
                         }
                     }
                     this.newAuthorDialog.close();
@@ -97,8 +98,8 @@ export default {
                 let destFolderPath = join(this.packDirectory, "avatar");
                 let destPath = join(destFolderPath, fileName);
                 // 目的地文件是否存在
-                if (fs.existsSync(destPath)) {
-                    let button = electron.dialog.showMessageBoxSync({
+                if (PLUGINS_FS.existsSync(destPath)) {
+                    let button = PLUGINS_DIALOG.showMessageBoxSync({
                         type: "warning",
                         title: tl("level.ysm_utils.warning"),
                         message: tl("menu.ysm_utils.load_info_menu.metadata.authors.same_file"),
@@ -109,11 +110,11 @@ export default {
                     }
                 }
                 // 检查文件夹是否存在
-                if (!fs.existsSync(destFolderPath)) {
-                    fs.mkdirSync(destFolderPath, {recursive: true});
+                if (!PLUGINS_FS.existsSync(destFolderPath)) {
+                    PLUGINS_FS.mkdirSync(destFolderPath, {recursive: true});
                 }
                 // 复制头像
-                fs.copyFileSync(this.avatarImgPath, destPath);
+                PLUGINS_FS.copyFileSync(this.avatarImgPath, destPath);
                 this.newAuthor["avatar"] = `avatar/${fileName}`;
             }
 
@@ -144,7 +145,7 @@ export default {
             this.$forceUpdate();
         },
         addAvatarImg: function () {
-            electron.dialog.showOpenDialog(currentwindow, {
+            PLUGINS_DIALOG.showOpenDialog({
                 title: tl("menu.ysm_utils.load_info_menu.metadata.authors.select_author_avatar"),
                 filters: [{
                     extensions: SUPPORTED_IMAGE_TYPES,

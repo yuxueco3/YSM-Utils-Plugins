@@ -4,7 +4,7 @@ import {openImportDialog} from "./open_import_dialog.js";
 import {PLUGINS_DIALOG, PLUGINS_FS} from "../util/native_module.js";
 
 async function doOldVersionTransform(packDirectory, isVersion114) {
-    let result = await PLUGINS_DIALOG.showOpenDialog(currentwindow, {
+    let result = await PLUGINS_DIALOG.showOpenDialog({
         title: tl("menu.ysm_utils.old_version_transform.select_output_directory"),
         properties: ["openDirectory"]
     });

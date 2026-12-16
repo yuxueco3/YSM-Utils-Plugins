@@ -10,7 +10,7 @@ export async function changeCurrentFile(packDir, pathValue, defaultDir, extensio
 }
 
 export async function changeCurrentFileWithFilters(packDir, pathValue, defaultDir, filters) {
-    let result = await PLUGINS_DIALOG.showOpenDialog(currentwindow, {
+    let result = await PLUGINS_DIALOG.showOpenDialog({
         title: tl("menu.ysm_utils.load_info_menu.files.select_files"),
         filters: filters,
         properties: ["openFile"]

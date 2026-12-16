@@ -3,6 +3,7 @@ import {join} from "path";
 import {changeCurrentFile, changeCurrentFileWithFilters, removeCurrentFile} from "../../import/file_handler.js";
 import {importOtherFile} from "../../import/file_import.js";
 import {SUPPORTED_IMAGE_NAMES, SUPPORTED_IMAGE_TYPES} from "../../util/image_handle.js";
+import {PLUGINS_FS, PLUGINS_SHELL} from "../../util/native_module.js";
 
 export default {
     props: {
@@ -74,14 +75,14 @@ export default {
             for (let value of Object.values(file)) {
                 if (typeof value === "string") {
                     let filePath = join(this.packDirectory, value);
-                    if (value.length > 0 && fs.existsSync(filePath)) {
+                    if (value.length > 0 && PLUGINS_FS.existsSync(filePath)) {
                         deleteFiles.push(filePath);
                     }
                 } else if (typeof value === "object") {
                     for (let subValue of Object.values(value)) {
                         if (typeof subValue === "string") {
                             let filePath = join(this.packDirectory, subValue);
-                            if (subValue.length > 0 && fs.existsSync(filePath)) {
+                            if (subValue.length > 0 && PLUGINS_FS.existsSync(filePath)) {
                                 deleteFiles.push(filePath);
                             }
                         }
@@ -114,7 +115,7 @@ export default {
                     return;
                 }
                 for (let file of deleteFiles) {
-                    electron.shell.trashItem(file);
+                    PLUGINS_SHELL.trashItem(file);
                 }
                 this.$delete(files, index);
             });

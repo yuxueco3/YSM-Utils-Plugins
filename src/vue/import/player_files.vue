@@ -3,6 +3,7 @@ import {join} from "path";
 import {changeCurrentFile, changeCurrentFileWithFilters, removeCurrentFile} from "../../import/file_handler.js";
 import {importArmFile, importMainFile} from "../../import/file_import.js";
 import {SUPPORTED_IMAGE_NAMES, SUPPORTED_IMAGE_TYPES} from "../../util/image_handle.js";
+import {PLUGINS_FS, PLUGINS_SHELL} from "../../util/native_module.js";
 
 export default {
     props: {
@@ -70,7 +71,7 @@ export default {
             // 判断这些文件存不存在
             for (let value of Object.values(texture)) {
                 let filePath = join(this.packDirectory, value);
-                if (value.length > 0 && fs.existsSync(filePath)) {
+                if (value.length > 0 && PLUGINS_FS.existsSync(filePath)) {
                     deleteFiles.push(filePath);
                 }
             }
@@ -100,7 +101,7 @@ export default {
                     return;
                 }
                 for (let file of deleteFiles) {
-                    electron.shell.trashItem(file);
+                    PLUGINS_SHELL.trashItem(file);
                 }
                 textures.splice(index, 1);
             });
